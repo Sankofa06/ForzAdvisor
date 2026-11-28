@@ -1,0 +1,153 @@
+{
+  "schema": "forzadvisor-build90-qualification/v1",
+  "status": "TESTFLIGHT_HUMAN_VERIFICATION_PENDING",
+  "app": "ForzAdvisor",
+  "version": "1.41.2",
+  "build": "90",
+  "engineeringAndArchiveCommit": "4fcf6abfcfdcbd94b12ae5d31a499a8b61722dc8",
+  "sourceTree": "926d8c404d226c99e70fcc9f037ff997e8aa7828",
+  "releaseTag": "release-1.41.2-testflight-90-reconcile-20261120",
+  "change": "Manual entry and OCR correction share an explicit Done action which clears field focus from the button action; no state mutation is introduced during view updates.",
+  "verification": [
+    {
+      "gate": "Independent source review",
+      "tool": "Read-only Swift source and regression review",
+      "target": "334f0b3 fix contained in exact4fc source",
+      "result": "PASS",
+      "gap": "OCR picker/focus edge and physical device behavior require live verification"
+    },
+    {
+      "gate": "Release preflight",
+      "tool": "scripts/release preflight --ref release-1.41.2-testflight-90-reconcile-20261120 --json",
+      "target": "Exact build90 configuration",
+      "result": "PASS",
+      "gap": "No App Review submission authorized"
+    },
+    {
+      "gate": "Local build",
+      "tool": "XcodeBuildMCP CLI build-for-testing",
+      "target": "forzadvisor scheme, ReleaseVerify plan",
+      "result": "PASS in13.906seconds;0structuredwarnings/errors",
+      "gap": "Development Xcode27.2 build27B52; no new archive generated"
+    },
+    {
+      "gate": "Complete local ReleaseVerify",
+      "tool": "Lease-owned XcodeBuildMCP CLI test of unchanged prepared runfile; closed XCResult readback",
+      "target": "All632unit+21UI methods",
+      "result": "PASS_FULL653",
+      "passed": 653,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "runtimeWarningRows": 0,
+      "rootIssueSummaryCounts": {
+        "analyzerWarningSummaries": 0,
+        "errorSummaries": 0,
+        "testFailureSummaries": 0,
+        "testWarningSummaries": 0,
+        "warningSummaries": 0
+      },
+      "sourcePreserved": true,
+      "gap": "iOS26.5 phone-standard simulator; no physical or human acceptance"
+    },
+    {
+      "gate": "Exact GitHub Release Verify",
+      "tool": "GitHub Actions run44828985926 / job136608770129",
+      "target": "Same immutable4fc commit; all653 IDs reconciled with localresult",
+      "result": "SUCCESS;632unit+21UI passed;0failed/skipped;0compilerwarningrows",
+      "gap": "One xcodebuild destination-ambiguity warning retained; no hosted XCResult runtime-warning absence claim"
+    },
+    {
+      "gate": "Native handback",
+      "tool": "Read-only shared simulator-pool status after terminal wrapperexit0",
+      "target": "All6sharedroles",
+      "result": "All Shutdown",
+      "gap": "No device erase, recreation or foreign cleanup"
+    },
+    {
+      "gate": "Stable release and current availability",
+      "tool": "Existing stable release receipt plus fresh App Store Connect build/beta/group reads",
+      "target": "67131695-5ac2-4163-b9f6-fde88426ff9a",
+      "result": "VALID,unexpired,IN_BETA_TESTING;existingInternalexactmembership1;ownerAlreadyMember",
+      "gap": "Existing build revalidated; no new upload, association mutation, expiration or deletion"
+    },
+    {
+      "gate": "Owner live verification",
+      "tool": "Numbered live-test plan",
+      "target": "Installed1.41.2(90)",
+      "result": "PENDING_OWNER",
+      "gap": "Actual,evidence,and ACCEPT|NEEDS FIXES|BLOCKED required"
+    }
+  ],
+  "localClosedAudit": {
+    "schema": "forz90-local-releaseverify-audit/v1",
+    "atUTC": "2026-11-28T04:27:43.790146+00:00",
+    "source": "4fcf6abfcfdcbd94b12ae5d31a499a8b61722dc8",
+    "result": "PASS_FULL653",
+    "passed": 653,
+    "failed": 0,
+    "skipped": 0,
+    "CIUniqueIDs": 653,
+    "actualUniqueIDs": 653,
+    "allCIIDsMatch": true,
+    "runtimeWarningRows": 0,
+    "rootIssueSummaryCounts": {
+      "analyzerWarningSummaries": 0,
+      "errorSummaries": 0,
+      "testFailureSummaries": 0,
+      "testWarningSummaries": 0,
+      "warningSummaries": 0
+    },
+    "sourcePreserved": true,
+    "retry": false,
+    "ownerAcceptance": "PENDING_OWNER"
+  },
+  "githubRun": "https://github.com/Sankofa06/ForzAdvisor/actions/runs/44828985926",
+  "appleReadback": {
+    "schema": "forz-current90-readback/v1",
+    "atUTC": "2026-11-28T03:31:16Z",
+    "app": "ForzAdvisor",
+    "appId": "6775224250",
+    "bundleId": "com.michaelwilliams.forzadvisor",
+    "version": "1.41.2",
+    "build": "90",
+    "buildId": "67131695-5ac2-4163-b9f6-fde88426ff9a",
+    "archiveCommit": "4fcf6abfcfdcbd94b12ae5d31a499a8b61722dc8",
+    "processingState": "VALID",
+    "expired": false,
+    "expirationDate": "2027-02-18T15:10:58-08:00",
+    "audience": "APP_STORE_ELIGIBLE",
+    "internalBuildState": "IN_BETA_TESTING",
+    "group": {
+      "id": "914040ee-a642-4a67-8339-36d4af66b3d3",
+      "name": "Internal",
+      "ownerAlreadyMember": true,
+      "exactBuildMembershipCount": 1
+    },
+    "mutation": "NONE_READ_ONLY",
+    "humanAcceptance": "PENDING_OWNER"
+  },
+  "captures": [
+    {
+      "path": "AppStore/verification/forz90-manual-keyboard-done-20261127.png",
+      "sha256": "d006c437c25d8eb3950e5f506a09c2e13f9d9c65456d28e0ddca68a9fc91e624",
+      "scope": "Root inspected retained keepAlways capture; test transcript separately asserts a hittable 44-point Done control and keyboard dismissal."
+    },
+    {
+      "path": "AppStore/verification/forz90-ocr-keyboard-done-20261127.png",
+      "sha256": "cc3fb48aa9879c42e1d6b96948c3055c202b07fbdf4bd07be279345141d791ed",
+      "scope": "Root inspected retained keepAlways capture; test transcript separately asserts a hittable 44-point Done control and keyboard dismissal."
+    }
+  ],
+  "liveTestPlan": "AppStore/verification/forzadvisor-1.41.2-build90-live-test-plan.html",
+  "limits": [
+    "Phone-standard artifact only; physical touch, VoiceOver, Dynamic Type and OCR picker/focus edge are unverified.",
+    "Passing automation and TestFlight availability do not establish human acceptance.",
+    "The App Store build87 record remains unchanged; no App Review or public release occurred.",
+    "Superseded PR15 and its branch remain preserved; PR16 is the current review proposal."
+  ],
+  "newUpload": false,
+  "protectedMainMerged": false,
+  "AppReviewSubmitted": false,
+  "ownerAcceptance": "PENDING_OWNER"
+}

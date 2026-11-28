@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Live Test Plan — ForzAdvisor build 90</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #27221f;
+      --muted: #655b54;
+      --paper: #f7f3ec;
+      --card: #fffdf8;
+      --line: #ded2c4;
+      --accent: #a94f37;
+      --accent-soft: #f2e1d8;
+      --green: #445b48;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a { color: #813b2b; text-underline-offset: 0.18em; }
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid #277a8b;
+      outline-offset: 3px;
+    }
+    .page { width: min(100% - 2rem, 960px); margin: 0 auto; padding: 2.5rem 0 4rem; }
+    .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 19ch; margin: .45rem 0 .75rem; font-size: clamp(2rem, 6vw, 3.8rem); line-height: 1.06; letter-spacing: -.04em; }
+    h2 { margin: 0 0 1rem; font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.2; }
+    h3 { margin: 0; font-size: 1.08rem; }
+    p { margin: .45rem 0 0; }
+    .lede { max-width: 65ch; color: var(--muted); font-size: 1.08rem; }
+    .card { margin-top: 1.25rem; padding: clamp(1rem, 3vw, 1.5rem); background: var(--card); border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 8px 28px #3522160a; }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: .25rem 1.5rem; margin: 0; }
+    .facts div { padding: .65rem 0; border-bottom: 1px solid #eee7df; }
+    dt { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    dd { overflow-wrap: anywhere; margin: .15rem 0 0; font-weight: 620; }
+    .scenario { margin-top: 1rem; padding: 1rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: .8rem; background: #fffefa; }
+    .scenario-heading { display: flex; align-items: baseline; gap: .7rem; }
+    .number { flex: 0 0 auto; display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+    .scenario p strong { color: var(--green); }
+    .scenario ol { padding-left: 1.35rem; }
+    .scenario li { padding-left: .2rem; margin: .25rem 0; }
+    .capture { color: var(--muted); }
+    .stop { border-left-color: #9a442d; }
+    .response { overflow-x: auto; border-radius: .65rem; background: #292522; color: #fff8ef; }
+    pre { min-width: 620px; margin: 0; padding: 1.15rem; font: .86rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+    .note { color: var(--muted); font-size: .92rem; }
+    footer { padding-top: 1.4rem; color: var(--muted); font-size: .85rem; }
+    @media (max-width: 520px) {
+      .page { width: min(100% - 1.25rem, 960px); padding-top: 1.5rem; }
+      .card { border-radius: .75rem; }
+      .scenario { padding: .85rem; }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      .page { width: 100%; padding: 0; }
+      .card, .scenario { box-shadow: none; break-inside: avoid; }
+      .response { color: var(--ink); background: #f1efec; }
+      pre { min-width: 0; white-space: pre-wrap; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="eyebrow">Live verification · TestFlight</div>
+      <h1>ForzAdvisor build 90</h1>
+      <p class="lede">Run each scenario on the distributed build. Keep the expected result as written, then record what happened and attach evidence.</p>
+    </header>
+
+    <section class="card" aria-labelledby="build-heading">
+      <h2 id="build-heading">Build and test setup</h2>
+      <dl class="facts">
+        <div><dt>App</dt><dd>ForzAdvisor</dd></div>
+        <div><dt>Version / build</dt><dd>1.41.2 (90)</dd></div>
+        <div><dt>Commit</dt><dd>4fcf6abfcfdcbd94b12ae5d31a499a8b61722dc8</dd></div>
+        <div><dt>TestFlight group</dt><dd>Internal — existing owner membership verified</dd></div>
+        <div><dt>Recommended device / OS</dt><dd>Your supported iPhone; record the model and iOS version</dd></div>
+        <div><dt>Risk focus</dt><dd>Manual and OCR keyboard dismissal, layout, and saved garage continuity</dd></div>
+        <div><dt>Required setup</dt><dd>Install build 90 through TestFlight. Keep existing garage data; have a legible vehicle-stat screenshot for OCR. Do not delete the app.</dd></div>
+        <div><dt>Known limitations</dt><dd>Human device acceptance and current-source runtime-warning review are pending. TestFlight availability does not establish physical-device acceptance.</dd></div>
+        <div><dt>Correction path</dt><dd>Return the numbered Actual, Result, Evidence and Notes below. Retain build 90; a confirmed defect requires a new source commit, invalidated checks, and replacement build.</dd></div>
+      </dl>
+      <p><strong>What changed:</strong> The current candidate includes a keyboard Done action for manual and OCR stat entry, with focus dismissal moved outside SwiftUI view-update execution.</p>
+    </section>
+
+    <section class="card" aria-labelledby="scenarios-heading">
+      <h2 id="scenarios-heading">Scenarios</h2>
+      <article class="scenario"><div class="scenario-heading"><span class="number">1</span><h3>Manual entry keyboard dismissal</h3></div><p><strong>Starting state:</strong> Open a manual vehicle-stat entry screen.</p><ol><li>Focus a numeric stat field and enter a valid value.</li><li>Tap the keyboard Done action, then scroll and continue.</li></ol><p><strong>Expected:</strong> The keyboard closes, the value remains visible, and the screen remains responsive without an overlapping or trapped input control.</p><p class="capture"><strong>Evidence:</strong> Screenshot before and after Done; note any jump, missing value, freeze or error.</p></article>
+      <article class="scenario"><div class="scenario-heading"><span class="number">2</span><h3>OCR confirmation keyboard dismissal</h3></div><p><strong>Starting state:</strong> Open OCR with a legible existing vehicle-stat screenshot.</p><ol><li>Review the recognized values and focus a numeric correction field.</li><li>Correct the value, tap Done, then continue through confirmation.</li></ol><p><strong>Expected:</strong> The keyboard closes, the corrected value is retained, and confirmation remains usable. Recognition uncertainty stays visible rather than becoming an assumed valid value.</p><p class="capture"><strong>Evidence:</strong> Record the correction, before/after screenshots, and any recognition or navigation issue.</p></article>
+      <article class="scenario"><div class="scenario-heading"><span class="number">3</span><h3>Saved garage continuity</h3></div><p><strong>Starting state:</strong> Keep an existing saved vehicle or tune; otherwise create a disposable test entry.</p><ol><li>Open the garage, inspect the saved entry and its tuning details.</li><li>Close and reopen the app, then revisit the same saved entry.</li></ol><p><strong>Expected:</strong> The saved entry and its details remain intact and reachable; testing the input flow does not discard existing garage data.</p><p class="capture"><strong>Evidence:</strong> Compare the saved entry before and after relaunch; do not delete real data.</p></article>
+      <article class="scenario"><div class="scenario-heading"><span class="number">4</span><h3>Readable and reachable controls</h3></div><p><strong>Starting state:</strong> Use a supported iPhone with your normal accessibility settings.</p><ol><li>Open the manual and OCR confirmation screens at a larger text size.</li><li>Scroll, focus an input, dismiss it with Done, and reach the next action.</li></ol><p><strong>Expected:</strong> Field labels, values and primary actions remain readable and reachable; keyboard dismissal does not strand focus or block navigation.</p><p class="capture"><strong>Evidence:</strong> Screenshots at the larger text size; include VoiceOver observations if you use it.</p></article>
+    </section>
+
+    <section class="card stop" aria-labelledby="stop-heading">
+      <h2 id="stop-heading">Stop conditions</h2>
+      <ul>
+        <li>Stop on a crash, data loss, account or signing confusion, destructive migration, or privacy or security concern.</li>
+        <li>Record the scenario, step, actual result, and evidence. Do not continue through a destructive failure.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="response-heading">
+      <h2 id="response-heading">Owner response</h2>
+      <p>Copy this block and fill in Actual, Result, Evidence, and Notes for every scenario. Keep each Expected line as written. Use <code>PASS</code>, <code>FAIL</code>, or <code>BLOCKED</code>; finish with <code>ACCEPT</code>, <code>NEEDS FIXES</code>, or <code>BLOCKED</code>.</p>
+      <div class="response"><pre><code>App: ForzAdvisor
+Build: 1.41.2 (90)
+Device / OS: Your supported iPhone; record the model and iOS version
+
+1. Manual entry keyboard dismissal
+Expected: The keyboard closes, the value remains visible, and the screen remains responsive without an overlapping or trapped input control.
+Actual:
+Result: PASS | FAIL | BLOCKED
+Evidence:
+Notes:
+
+2. OCR confirmation keyboard dismissal
+Expected: The keyboard closes, the corrected value is retained, and confirmation remains usable. Recognition uncertainty stays visible rather than becoming an assumed valid value.
+Actual:
+Result: PASS | FAIL | BLOCKED
+Evidence:
+Notes:
+
+3. Saved garage continuity
+Expected: The saved entry and its details remain intact and reachable; testing the input flow does not discard existing garage data.
+Actual:
+Result: PASS | FAIL | BLOCKED
+Evidence:
+Notes:
+
+4. Readable and reachable controls
+Expected: Field labels, values and primary actions remain readable and reachable; keyboard dismissal does not strand focus or block navigation.
+Actual:
+Result: PASS | FAIL | BLOCKED
+Evidence:
+Notes:
+
+Overall result: ACCEPT | NEEDS FIXES | BLOCKED
+Anything unexpected:</code></pre></div>
+    </section>
+
+    <footer>ForzAdvisor · 1.41.2 (90) · Internal TestFlight · Human verification pending.</footer>
+  </main>
+</body>
+</html>
